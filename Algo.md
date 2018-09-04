@@ -23,11 +23,20 @@ Début :
 
           Afficher 'argent'
 
-      - Annulé l'action
+      - Annuler l'action
 
       on (clic bouton : reset)
           {argent = 0}
 
+      - Selectionner le sucre
+      sucre = 0;
+      on (clic +)
+          alors { sucre += 1
+
+            on (clic -)
+            if (sucre >= 1)  
+              alors { sucre -= 1}
+          }
 
       - Séléctionner une boisson
 
@@ -37,6 +46,10 @@ Début :
           // Servir la boisson
 
           - Un goblet tombe
+
+          si (sucre != 0)
+              alors {on a une touilette !!!!}
+                        et la quantité de sucre
 
           switch (objet.type)
               café {on verse du café}
