@@ -1,11 +1,15 @@
 
-Algorithme : Machine à Café
+## Algorithme : Machine à Café
 
-Variables :
+***
 
-café = objet
-argent = Les sous rentrés par l'utilisateur
-monnaie = argent - prix boisson
+## Variables :
+
+café = objet  </br>
+argent = Les sous rentrés par l'utilisateur  </br>
+monnaie = argent - prix boisson  </br>
+
+***
 
 Début :
 
