@@ -1,0 +1,57 @@
+
+Algorithme : Machine à Café
+
+Variables :
+
+café = objet
+argent = Les sous rentrés par l'utilisateur
+monnaie = argent - prix boisson
+
+Début :
+
+      - Mettre de l'argent
+      on  (clic bouton 1€)
+          alors {argent += 1}
+      on  (clic bouton 50c)
+          alors {argent += .5}
+      on  (clic bouton 20c)
+          alors {argent += .2}
+
+          Afficher 'argent'
+
+      - Annulé l'action
+
+      on (clic bouton : reset)
+          {argent = 0}
+
+
+      - Séléctionner une boisson
+
+      on (clic sur une boisson)
+          si (objet.prix <= argent) { On peut servir la boisson + rendre la monnaie
+
+          // Servir la boisson
+
+          - Un goblet tombe
+
+          switch (objet.type)
+              café {on verse du café}
+              chocolat {on verse du chocolat}
+
+          - Le type se verse
+
+          switch (objet.liquide)
+              eau {
+              on verse de l'eau durant objet.durée }
+              lait {on verse de lait durant objet.durée}
+              eau + lait {on verse les deux durant objet.durée}
+
+          - Le liquide se verse
+
+          // Rendre l'argent
+
+          Afficher "argent - objet.prix"
+
+
+           }
+          else {Afficher "Ajouter des pièces"}
