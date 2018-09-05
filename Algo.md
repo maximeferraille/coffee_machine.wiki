@@ -8,8 +8,8 @@
 - café -> objet
 - argent = Les sous rentrés par l'utilisateur -> float argent = 0;
 - sucre -> char sucre = 0; 
-- monnaie = argent - prix boisson -> float monnaie = argent - prix; (ou juste argent -= prix; ?)
-
+- rendu -> argent - objet.prix
+- reste à payer -> resteAPayer = objet.prix - argent;
 ***
 
 Début :
