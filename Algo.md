@@ -5,9 +5,10 @@
 
 ## Variables :
 
-café = objet  </br>
-argent = Les sous rentrés par l'utilisateur  </br>
-monnaie = argent - prix boisson  </br>
+- café -> objet
+- argent = Les sous rentrés par l'utilisateur -> float argent = 0;
+- sucre -> unsigned char sucre = 0; 
+- monnaie = argent - prix boisson -> float monnaie = argent - prix; (ou juste argent -= prix; ?)
 
 ***
 
