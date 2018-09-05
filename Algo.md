@@ -73,3 +73,59 @@ Début :
 
            }
           else {Afficher "Ajouter des pièces"}
+
+ALGO REMANIÉ
+
+- Sélectionner une boisson
+    on (clic sur une boisson)
+        afficher 'objet.nom & objet.prix' (LCD)
+
+- Selectionner le sucre
+    char $sucre = 0;
+    on (clic +)
+    alors { $sucre += 1 }
+    on (clic -)
+    if ($sucre >= 1) { 
+        alors { $sucre -= 1}
+    afficher 'dose de $sucre' (LCD)
+
+- Mettre de l'argent
+    on  (clic bouton 1€)
+        alors {$argent += 1}
+    on  (clic bouton 50c)
+        alors {$argent += .5}
+    on  (clic bouton 20c)
+        alors {$argent += .2}
+
+    - Annuler l'action
+      on (clic bouton : reset)
+          {$argent = 0}
+
+si (objet.prix <= $argent) {
+    // On peut servir la boisson + rendre la monnaie
+    // Servir la boisson
+
+-Un goblet tombe (LED)
+
+-Le type se verse (LED RGB)
+    switch (objet.type)
+    café {on verse du café}
+    chocolat {on verse du chocolat}
+ 
+-Le liquide se verse (LED)
+    switch (objet.liquide)
+    eau { on verse de l'eau durant objet.durée }
+    lait {on verse de lait durant objet.durée}
+    eau + lait {on verse les deux durant objet.durée}
+
+-Sucre & touillette tombe
+si ($sucre != 0){
+    alors {$touillette = true;} (LED)
+    $sucre (LCD)
+}
+
+// Rendre monnaie
+
+Afficher 'objet.prix - argent'
+
+}else {Afficher 'Ajouter encore: $resteAPayer c."} (LCD)
